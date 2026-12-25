@@ -47,7 +47,7 @@ function dung(fn) {
     g(x1, y1, x2, y2, svg = tin(), d = .7, tre = 0) { const k = c.v(svg, x1, y1, 0); c.m(k, { o: 1 }, .1, tre); c.m(k, { x: x2, y: y2 }, d, tre + .06); c.m(k, { o: 0 }, .15, tre + .1 + d); return k; },
     n(s) { T += s; },
     go(k, t, tre = 0, nhip = .045) { [...t].forEach((_, i) => c.m(k, { t: t.slice(0, i + 1) }, .01, tre + i * nhip)); return tre + t.length * nhip; },   // gõ từng chữ
-    s(cap, dong, f, giu = 0) { const t0 = T; loi.push([+T.toFixed(2), cap, dong]); trong = []; f(); const L = trong; trong = null; if (giu) { choSau.push(...L); L.length = 0; } else L.push(...choSau.splice(0)); const can = 1.1 + cap.replace(/<[^>]+>/g, '').split(/\s+/).length * .2; T = Math.max(T + .7, t0 + can); L.forEach(k => { const e = [T, { o: 0 }, .25]; di[k].push(e); tatDan.push([k, e, loi.length]); }); T += .25; }
+    s(cap, dong, f, giu = 0) { const t0 = T; loi.push([+T.toFixed(2), cap, dong]); trong = []; f(); const L = trong; trong = null; if (giu) { choSau.push(...L); L.length = 0; } else L.push(...choSau.splice(0)); const can = 1.5 + cap.replace(/<[^>]+>/g, '').split(/\s+/).length * .27; T = Math.max(T + .7, t0 + can); L.forEach(k => { const e = [T, { o: 0 }, .25]; di[k].push(e); tatDan.push([k, e, loi.length]); }); T += .25; }
   };
   fn(c);
   tatDan.forEach(([k, e, s]) => { if (s === loi.length) di[k].splice(di[k].indexOf(e), 1); });
@@ -108,7 +108,7 @@ function gan(fig) {
     const L = H.loi.map((l, i) => String(l[2]).split(' ').includes(e.dataset.r) ? i : -1).filter(i => i >= 0); if (!L.length) return;
     let b = 0; while (b + 1 < L.length && L[b + 1] === L[b] + 1) b++;
     e.classList.add('co-h'); const n = document.createElement('button'); n.className = 'xem-h'; n.innerHTML = I('<path d="M8 6l10 6-10 6z" fill="currentColor"/>'); n.setAttribute('aria-label', 'Chạy đoạn hình của dòng này'); (e.tagName === 'TR' ? e.lastElementChild : e).append(n);
-    e.addEventListener('click', ev => { if (ev.target.closest('a') || !getSelection().isCollapsed) return; h.canh(L[0]); if (!yen()) { den = H.loi[L[b] + 1]?.[0] ?? H.dai; h.tuDung = false; h.bat(); } });
+    e.addEventListener('click', ev => { if (ev.target.closest('a,.tu') || !getSelection().isCollapsed) return; h.canh(L[0]); if (!yen()) { den = H.loi[L[b] + 1]?.[0] ?? H.dai; h.tuDung = false; h.bat(); } });
   });
   ve(); if (yen()) h.canh(0); veNut(); return h;
 }

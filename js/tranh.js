@@ -1,5 +1,11 @@
 // Tranh quán phở, tách theo chương để vẽ lại được nhiều chỗ.
 const KHU = {
+  1: `<path d="M52 246L74 62M148 246L126 62" stroke="#8d5a27" stroke-width="9" stroke-linecap="round"/><rect x="18" y="34" width="164" height="166" rx="9" fill="#a86a33"/><rect x="18" y="34" width="164" height="9" rx="4" fill="#d99a57"/><rect x="28" y="48" width="144" height="142" rx="5" fill="#22463c"/>
+<g font-family="Phudu,sans-serif" font-weight="800" font-size="23" fill="#fff"><text x="84" y="86">CPU</text><text x="84" y="131">RAM</text><text x="84" y="176">Ổ ĐĨA</text></g>
+<g stroke="#f6c13a" stroke-width="3" stroke-linecap="round"><path d="M48 60v6M57 60v6M66 60v6M48 90v6M57 90v6M66 90v6M39 69h6M39 78h6M39 87h6M69 69h6M69 78h6M69 87h6"/><rect x="45" y="66" width="24" height="24" rx="4" fill="#f6c13a"/></g>
+<g><rect x="38" y="112" width="38" height="20" rx="3" fill="#8ff0c0"/><path d="M44 117h5v9h-5zM54 117h5v9h-5zM64 117h5v9h-5z" fill="#22463c"/><path d="M42 135v4M49 135v4M56 135v4M63 135v4M70 135v4" stroke="#8ff0c0" stroke-width="3"/></g>
+<g><path d="M40 158v18a17 5 0 0 0 34 0v-18z" fill="#ff9c8a"/><ellipse cx="57" cy="158" rx="17" ry="5" fill="#ffd0c6"/></g>
+<g class="hoi" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M88 20q-6-6 0-13"/><path d="M100 17q6-7 0-13"/><path d="M112 20q-6-6 0-13"/></g><use href="#bat" x="80" y="20" width="40" height="22"/>`,
   2: `<path d="M22 142q110 14 218 0" stroke="#5b3a1a" stroke-width="2.5" fill="none"/>
 <g transform="translate(17)" font-family="Phudu,sans-serif" font-weight="800" font-size="17" text-anchor="middle"><g fill="#fff"><path d="M88 146h34v42l-6-4-5 4-6-4-6 4-6-4-5 4z"/><path d="M134 147h34v42l-6-4-5 4-6-4-6 4-6-4-5 4z"/><path d="M180 146h34v42l-6-4-5 4-6-4-6 4-6-4-5 4z"/></g><text x="105" y="172" fill="#2a6fdb">P1</text><text x="151" y="173" fill="#d9480f">P2</text><text x="197" y="172" fill="#009185">P3</text></g>
 <use href="#ng" x="22" y="168" width="96" height="192" color="#fff"/><path d="M45 196q-8-26 12-30 13-14 27 0 20 4 11 30-25-6-50 0z" fill="#fff"/><path d="M45 196q25-6 50 0l-1 7q-24-6-48 0z" fill="#d7dde8"/>
@@ -20,7 +26,7 @@ const KHU = {
   7: `<use href="#ng" x="972" y="176" width="90" height="180" color="#12479e"/><g class="chia"><path d="M986 290q-18-4-18-34" stroke="#eab98c" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="967" cy="236" r="13" fill="none" stroke="#f4f0e0" stroke-width="5"/><path d="M967 223v-34M967 194h11M967 203h8" stroke="#f4f0e0" stroke-width="6" stroke-linecap="round"/></g>
 <rect x="946" y="322" width="128" height="80" fill="#a86a33"/><rect x="946" y="322" width="128" height="10" fill="#d99a57"/><rect x="988" y="272" width="80" height="50" rx="4" fill="#1a1d28"/><text x="998" y="303" font-family="JetBrains Mono,monospace" font-weight="600" font-size="19" fill="#8ff0c0">$ ls<tspan class="nhay">_</tspan></text>`
 };
-const KHUNG = { 2: '0 128 240 272', 3: '240 128 192 272', 4: '428 200 224 206', 5: '646 170 152 232', 6: '800 146 136 256', 7: '940 160 136 242' };
+const KHUNG = { 1: '10 0 180 250', 2: '0 128 240 272', 3: '240 128 192 272', 4: '428 200 224 206', 5: '646 170 152 232', 6: '800 146 136 256', 7: '940 160 136 242' };
 const NEN = `<rect width="1080" height="450" fill="#f6c13a"/><path d="M-900 300h2880v100H-900z" fill="#e3a51d"/><path d="M-900 300h2880v4H-900z" fill="#c98a10"/>
 <rect x="-880" y="400" width="2860" height="50" fill="url(#tile)"/><rect x="-880" y="400" width="2860" height="5" fill="#000" opacity=".18"/>`, BIEN_HIEU = `<rect x="395" y="54" width="290" height="58" rx="8" fill="#12479e"/><rect x="401" y="60" width="278" height="46" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><text x="540" y="95" text-anchor="middle" font-family="Phudu,sans-serif" font-weight="800" font-size="34" fill="#fff">PHỞ KERNEL</text>`;
 // Người giao phở chạy ngang phố.
@@ -29,7 +35,10 @@ const XE = `<g class="xe"><g transform="translate(0 338)"><circle cx="16" cy="66
 const CANH = (() => {
   const v = (b, s) => `<svg viewBox="${b}">${s}</svg>`;
   const phieu = (x, t, c, d) => `<g class="dong" style="animation-delay:${d}s"><path d="M${x} 26h30v42l-5-4-5 4-5-4-5 4-5-4-5 4z" fill="#fff" stroke="var(--vien)" stroke-width="2"/><text x="${x + 15}" y="52" text-anchor="middle" font-family="Phudu,sans-serif" font-weight="800" font-size="16" fill="${c}">${t}</text></g>`;
+  const the = (x, t, c, d) => `<g class="dong" style="animation-delay:${d}s"><rect x="${x}" y="28" width="32" height="44" rx="7" fill="${c}" stroke="var(--vien)" stroke-width="2"/><text x="${x + 16}" y="59" text-anchor="middle" font-family="Phudu,sans-serif" font-weight="800" font-size="25" fill="#1a1d28">${t}</text></g>`;
   return {
+    1: [v('0 0 120 110', '<g class="dong"><path d="M38 14v12M52 14v12M66 14v12M80 14v12M38 84v12M52 84v12M66 84v12M80 84v12M18 34h12M18 48h12M18 62h12M18 76h12M88 34h12M88 48h12M88 62h12M88 76h12" stroke="#7f8da1" stroke-width="5" stroke-linecap="round"/><rect x="28" y="24" width="62" height="62" rx="9" fill="#12479e"/><rect x="33" y="29" width="52" height="52" rx="6" fill="none" stroke="#fff" stroke-width="2.5"/><text x="59" y="63" text-anchor="middle" font-family="Phudu,sans-serif" font-weight="800" font-size="21" fill="#fff">CPU</text></g>'),
+      v('0 0 120 110', the(4, '1', '#f6c13a', 0) + the(44, '0', '#fff', .5) + the(84, '1', '#f6c13a', 1))],
     2: [v('0 0 120 110', '<path d="M2 24q58 10 116 0" stroke="#8d5a27" stroke-width="3" fill="none"/>' + phieu(10, 'P1', '#2a6fdb', 0) + phieu(46, 'P2', '#d9480f', .5) + phieu(82, 'P3', '#009185', 1)),
       v('0 0 110 110', '<g class="hoi" fill="none" stroke="var(--hoi)" stroke-width="6" stroke-linecap="round"><path d="M38 34q-9-10 0-22"/><path d="M56 30q9-10 0-22"/><path d="M74 34q-9-10 0-22"/></g><path d="M16 44h80v46q0 10-10 10H26q-10 0-10-10z" fill="url(#steel)"/><ellipse cx="56" cy="44" rx="40" ry="9" fill="#d8a865" stroke="#7f8da1" stroke-width="4"/><path d="M6 60h10M96 60h10" stroke="#7f8da1" stroke-width="8" stroke-linecap="round"/>')],
     3: [v('0 0 120 110', '<g class="lac" style="transform-origin:60px 96px"><path d="M52 60L58 6Q26 24 34 60z" fill="#eef2f7" stroke="#7f8da1" stroke-width="3"/><rect x="34" y="58" width="19" height="38" rx="6" fill="#4a2b14"/></g>'),
