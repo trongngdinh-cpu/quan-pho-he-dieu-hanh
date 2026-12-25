@@ -40,7 +40,7 @@ const TU_DS = [
 ['bo-dieu-do', 'Bộ điều độ (scheduler)', 'bộ điều độ|scheduler', 'Phần của hệ điều hành chọn tiến trình tiếp theo được dùng CPU.', '2-4.0'],
 ['ngu-canh', 'Chuyển ngữ cảnh', 'chuyển ngữ cảnh|context switch|ngữ cảnh', 'Cất số liệu đang dở của tiến trình này, lấy số liệu của tiến trình kia ra để chạy tiếp.', '2-2b.1'],
 ['dong-bo', 'Đồng bộ', 'đồng bộ', 'Bắt các tiến trình hoặc luồng chờ nhau đúng lúc, để không giẫm lên dữ liệu của nhau.', '2-3b.0'],
-['truyen-thong', 'Truyền thông', 'truyền thông', 'Các tiến trình gửi dữ liệu cho nhau. Module 1 làm việc này bằng shared memory hoặc pipe.', ''],
+['truyen-thong', 'Truyền thông', 'truyền thông', 'Các tiến trình gửi dữ liệu cho nhau. Module 1 làm việc này bằng shared memory hoặc pipe.', '2-7.0'],
 ['luong', 'Luồng (thread)', 'luồng|thread', 'Một dãy lệnh chạy độc lập bên trong một tiến trình. Các luồng cùng tiến trình dùng chung bộ nhớ, nhưng có ngăn xếp riêng.', '2-3.0', 5],
 ['gang', 'Tài nguyên găng', 'tài nguyên găng', 'Thứ mà mỗi lúc chỉ phục vụ được một đứa, như máy in hay một biến dùng chung.', '2-3b.0'],
 ['doan-gang', 'Đoạn găng', 'đoạn găng', 'Đoạn code có đụng tới tài nguyên găng. Mỗi lúc chỉ được một đứa ở trong.', '2-3b.0'],
@@ -57,10 +57,10 @@ const TU_DS = [
 ['tuong-tac', 'Hệ thống tương tác', 'hệ thống tương tác|tương tác', 'Máy có người đang ngồi thao tác, nên phải trả lời nhanh sau mỗi lần bấm.', '2-4.1'],
 /* chương 3 */
 ['be-tac', 'Bế tắc (deadlock)', 'bế tắc|deadlock', 'Một nhóm tiến trình chờ nhau thành vòng, không đứa nào chạy tiếp được, chờ mãi mãi.', '3-1.0', 6],
-['mutex', 'Mutex', 'mutex', 'Cái khoá trong code: luồng nào khoá được thì vào, đứa khác phải chờ tới khi mở khoá.', '3-3.0'],
-['semaphore', 'Semaphore', 'semaphore', 'Biến đếm số chỗ còn trống. Vào thì trừ 1, ra thì cộng 1, về 0 thì phải chờ.', '3-3.0'],
+['mutex', 'Mutex', 'mutex', 'Cái khoá trong code: luồng nào khoá được thì vào, đứa khác phải chờ tới khi mở khoá.', '2-3c.0'],
+['semaphore', 'Semaphore', 'semaphore', 'Biến đếm số chỗ còn trống. Vào thì trừ 1 (wait), ra thì cộng 1 (signal), về 0 thì phải chờ.', '2-3c.0'],
 ['pthread', 'pthread', 'pthread', 'Thư viện để tạo và khoá luồng trong C/C++ trên Linux.', '3-3.1'],
-['spooling', 'Spooling', 'spooling|spool', 'Không ai chạm thẳng vào máy in. Mọi người bỏ việc vào một thư mục chờ, một tiến trình duy nhất đem đi in lần lượt.', ''],
+['spooling', 'Spooling', 'spooling|spool', 'Không ai chạm thẳng vào máy in. Mọi người bỏ việc vào một thư mục chờ, một tiến trình duy nhất đem đi in lần lượt.', '3-5.2'],
 ['giao-dich', 'Transaction, rollback', 'transaction|rollback', 'Trong cơ sở dữ liệu, transaction là một nhóm việc phải làm trọn hoặc không làm gì. Rollback là huỷ, trả mọi thứ về như trước khi làm.', ''],
 /* chương 4 */
 ['logic', 'Địa chỉ logic', 'địa chỉ logic', 'Địa chỉ tính từ đầu tiến trình, không cần biết nó nằm ở đâu trong RAM. CPU dùng loại này.', '4-1.1'],
@@ -136,7 +136,23 @@ const TU_DS = [
 ['log', 'Log (nhật ký)', 'log', 'File ghi lại những chuyện đã xảy ra, có giờ. Máy hỏng thì đọc cái này đầu tiên.', '7-2.2'],
 ['mount', 'mount (gắn)', 'mount', 'Nối một phân vùng đĩa vào một thư mục, để đi vào thư mục đó là đi vào đĩa.', '7-3.1'],
 ['symlink', 'Symlink, hard link', 'symlink|hard link', 'Symlink là file riêng ghi đường dẫn tới file khác. Hard link là tên thứ hai của cùng một i-node.', '7-3.2'],
-['distro', 'Distro', 'distro', 'Nhân Linux đóng gói kèm phần mềm: Ubuntu, Debian, Rocky, Arch.', '7-2.0']
+['distro', 'Distro', 'distro', 'Nhân Linux đóng gói kèm phần mềm: Ubuntu, Debian, Rocky, Arch.', '7-2.0'],
+/* thêm khi bù phần thiếu */
+['exec', 'exec, execvp', 'execvp|exec', 'Hàm nạp một chương trình khác đè lên tiến trình đang gọi. PID giữ nguyên, ruột thì thay hết.', '2-6.1'],
+['zombie', 'Zombie', 'zombie', 'Tiến trình đã chạy xong nhưng cha chưa lấy mã kết thúc, nên PCB còn nằm lại.', '2-6.1'],
+['fd', 'Bảng mô tả tệp', 'bảng mô tả tệp|file descriptor', 'Danh sách các file mà một tiến trình đang mở, đánh số từ 0. Số 0 là đầu vào, 1 là đầu ra, 2 là báo lỗi.', '2-6.2'],
+['shm', 'Bộ nhớ chia sẻ', 'bộ nhớ chia sẻ|shared memory', 'Một vùng RAM mà hệ điều hành cho hai tiến trình cùng thấy.', '2-7.0'],
+['ong', 'Ống dẫn (pipe)', 'ống dẫn|named pipe|pipe', 'Đường một chiều: bên này ghi vào, bên kia đọc ra, ghi trước thì ra trước.', '2-7.0'],
+['producer', 'Producer–Consumer', 'producer–consumer|bounded buffer', 'Bài toán nhà sản xuất và người tiêu thụ chung một cái kệ có số ô giới hạn.', '2-3c.1'],
+['busy', 'Busy waiting', 'busy waiting', 'Chờ bằng cách hỏi đi hỏi lại liên tục, CPU bận mà không làm được gì.', '5-1b.0'],
+['an-toan', 'Trạng thái an toàn', 'trạng thái an toàn', 'Còn một thứ tự để mọi tiến trình lần lượt chạy xong.', '3-5.1'],
+['cache', 'Cache', 'cache', 'Bộ nhớ rất nhanh nằm sát CPU, giữ sẵn những thứ vừa dùng để khỏi ra RAM lấy.', '4-0.0'],
+['modul', 'Modul đối tượng', 'modul đối tượng|module đối tượng', 'Kết quả của bước dịch: đã là mã máy nhưng chưa ghép đủ nên chưa chạy được. File đuôi .o hoặc .obj.', '4-0.1'],
+['chip-ngat', 'Chip điều khiển ngắt', 'chip điều khiển ngắt|khối điều khiển ngắt|chip ngắt', 'Chip trên bo mạch, gom tín hiệu ngắt của mọi thiết bị rồi báo cho CPU từng cái một.', '5-2b.0'],
+['may-ao', 'Máy ảo', 'máy ảo|VirtualBox', 'Một máy tính giả chạy bên trong máy thật, mượn RAM, CPU, ổ đĩa của máy thật.', '7-0.0'],
+['script', 'Script', 'script', 'File chữ chứa sẵn các lệnh, chạy file là chạy lần lượt từng dòng.', '7-2b.1'],
+['dhcp', 'DHCP', 'DHCP', 'Cách nhận địa chỉ IP tự động từ router. Địa chỉ có thể đổi sau mỗi lần nối mạng.', '7-4.0'],
+['netplan', 'Netplan', 'netplan', 'Công cụ đặt cấu hình mạng trên Ubuntu, đọc file YAML trong /etc/netplan.', '7-4.0']
 ];
 const TU = {}; TU_DS.forEach(([k, t, m, n, b, den]) => { TU[k] = { k, t, m, n, b, den: den || 9 }; });
 if (typeof module !== 'undefined') module.exports = { TU, TU_DS };

@@ -1,7 +1,7 @@
 // Bài mẫu giải từng bước. Mỗi bài: t tên, de đề, b: [[tên bước, lời giải (chữ hoặc hàm trả về chữ)], ...]
 const VE = {
   // thanh Gantt: [[tên, từ, tới, màu], ...]
-  gantt: L => `<div class="gm" role="img" aria-label="${L.map(x => `${x[0]} từ ${x[1]} tới ${x[2]}`).join(', ')}">${L.map(([n, a, b, c]) => `<div style="flex:${b - a}"><b style="background:var(--p${c})">${n}</b><i>${a}</i></div>`).join('')}<u>${L.at(-1)[2]}</u></div>`,
+  gantt: L => `<div class="gm" role="img" aria-label="${L.map(x => `${x[0]} từ ${x[1]} tới ${x[2]}`).join(', ')}">${L.map(([n, a, b, c]) => `<div style="flex:${b - a}"><b style="background:${c === 'x' ? 'var(--mut)' : `var(--p${c})`}">${n}</b><i>${a}</i></div>`).join('')}<u>${L.at(-1)[2]}</u></div>`,
   bang: (dau, dong, cls = '') => `<div class="scroll"><table class="bm ${cls}"><thead><tr>${dau.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${dong.map(d => `<tr>${d.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   p: i => `<span class="chip" style="background:var(--p${i - 1})">P${i}</span>`,
   // bảng khung trang sau mỗi lần truy xuất
@@ -53,7 +53,21 @@ const MAU = {
   ['Đổi từng câu thành mũi tên', '“A giữ X” là X → A. “A xin Y” là A → Y. Làm tiếp: B → X, B → T, Y → C, C → Z, C → T, Z → D, D → Y.'],
   ['Vẽ sơ đồ', () => 'Tiến trình hình tròn, tài nguyên hình vuông.' + VE.do(9)],
   ['Đi theo mũi tên', () => 'Thử từ C: C → Z → D → Y → C. Quay lại đúng C, vậy là <b>có vòng kín</b>.' + VE.do(9, ['C', 'Z', 'D', 'Y'], ['C', 'Z', 'D', 'Y', 'C'])],
-  ['Kết luận', '<b>C và D bế tắc.</b> A chờ Y mà Y nằm trong tay C, B chờ X mà X nằm trong tay A: cả hai không thuộc vòng nhưng cũng chờ mãi theo.']] }],
+  ['Kết luận', '<b>C và D bế tắc.</b> A chờ Y mà Y nằm trong tay C, B chờ X mà X nằm trong tay A: cả hai không thuộc vòng nhưng cũng chờ mãi theo.']] },
+{ t: 'Chạy tay giải thuật tìm vòng kín', de: '<p>Vẫn hệ 7 tiến trình ở slide 16: R → A, A → S, B → T, C → S, D → S, D → T, E → V, F → S, G → U, T → E, U → D, V → G, W → F. Lần lượt xét các nút R, A, B, C… Ghi danh sách L ở từng bước. (Slide 22 tới 25)</p>', b: [
+  ['Bắt đầu từ R', 'L = [R]. Đi theo mũi tên tới A: L = [R, A]. Từ A tới S: L = [R, A, S].'],
+  ['Gặp ngõ cụt thì lùi', 'S không có mũi tên đi ra. Lùi về A: L = [R, A]. A hết đường, lùi về R: L = [R]. R cũng hết đường, vậy nhánh này không có vòng.'],
+  ['Bắt đầu lại từ A', 'Làm rỗng L. L = [A], rồi [A, S]. Lại ngõ cụt, lùi về A là hết. Không có vòng.'],
+  ['Bắt đầu lại từ B', 'L = [B, T, E, V, G, U, D]. Tới D thì có hai đường: S và T, chọn cái nào trước cũng được.'],
+  ['Nếu chọn S', 'S là ngõ cụt, lùi về D rồi đi tiếp sang T.'],
+  ['Tới T', 'L = [B, T, E, V, G, U, D, <b>T</b>]. T xuất hiện hai lần nên <b>có vòng kín</b>, giải thuật dừng. Vòng là T → E → V → G → U → D → T, gồm các tiến trình <b>D, E, G</b>.']] }],
+
+'3-5': [{ t: 'Có nên cấp cho P3 không?', de: '<p>Hệ thống có <b>12</b> chiếc của một loại tài nguyên, đang còn trống <b>3</b>:</p>' + VE.bang(['', 'Đang giữ', 'Cần tối đa'], [[VE.p(1), 4, 10], [VE.p(2), 3, 5], [VE.p(3), 2, 8]], 'be') + '<p>Trạng thái này có an toàn không? P3 xin thêm 2 chiếc thì có nên cấp không? (Đề tự ra, dạng bài trong sách)</p>', b: [
+  ['Tính còn cần thêm', 'Lấy tối đa trừ đang giữ. P1: 10 − 4 = 6. P2: 5 − 3 = 2. P3: 8 − 2 = 6.'],
+  ['Ai chạy xong được với 3 chiếc trống?', 'Chỉ P2, vì 2 ≤ 3. P2 chạy xong, trả lại 3 chiếc đang giữ. Còn trống 3 + 3 = <b>6</b>.'],
+  ['Làm tiếp', '6 chiếc đủ cho P1. P1 xong, trả 4, còn trống 10. Giờ đủ cho P3. Có thứ tự <b>P2, P1, P3</b> nên trạng thái <b>an toàn</b>.'],
+  ['Cấp thử 2 chiếc cho P3', 'P3 giữ 4, cần thêm 4. Còn trống <b>1</b>. Ba đứa cần 6, 2, 4: không đứa nào xong được với 1 chiếc.'],
+  ['Kết luận', 'Cấp xong sẽ <b>không an toàn</b>, nên chưa cấp. Bắt P3 chờ, dù trong kho vẫn còn 3 chiếc.']] }],
 
 '4-1b': [{ t: 'Chọn vùng trống nào?', de: '<p>Bộ nhớ có bốn vùng trống theo thứ tự <b>3, 8, 7, 10 MB</b>. Một tiến trình cần <b>6 MB</b>. (Slide 26)</p>', b: [
   ['Gạch bỏ vùng quá nhỏ', '3 &lt; 6 nên loại. Còn 8, 7, 10.'],
@@ -65,7 +79,13 @@ const MAU = {
   ['Tính số ngăn trong một trang', 'Địa chỉ đếm theo <b>ngăn</b>, không phải theo byte. Một trang có 512 / 2 = <b>256 ngăn</b>. Đây là chỗ hay sai nhất.'],
   ['Tách địa chỉ', '381 chia 256 được thương 1, dư 125. Vậy trang p = <b>1</b>, độ dịch o = <b>125</b>.'],
   ['Tra bảng trang', 'Trang 1 nằm ở khung <b>6</b>.'],
-  ['Ghép lại', 'Địa chỉ vật lý = 6 × 256 + 125 = 1536 + 125 = <b>1661</b>.']] }],
+  ['Ghép lại', 'Địa chỉ vật lý = 6 × 256 + 125 = 1536 + 125 = <b>1661</b>.']] },
+{ t: 'Đề cho địa chỉ dạng nhị phân', de: '<p>Mỗi trang có <b>4 ngăn nhớ</b>. Bảng trang: trang 0 → khung 1, trang 1 → khung 3, trang 2 → khung 4, trang 3 → khung 6. Tìm địa chỉ vật lý của địa chỉ logic <b>0001</b> và <b>0110</b>. (Slide 35)</p>', b: [
+  ['Mấy bit cho độ dịch?', 'Trang có 4 = 2² ngăn, nên <b>2 bit cuối</b> là độ dịch o. Hai bit đầu là số trang p.'],
+  ['0001', 'Tách thành <b>00 | 01</b>: trang 0, độ dịch 1. Trang 0 ở khung 1. Địa chỉ vật lý = 1 × 4 + 1 = <b>5</b>.'],
+  ['0110', 'Tách thành <b>01 | 10</b>: trang 1, độ dịch 2. Trang 1 ở khung 3. Địa chỉ vật lý = 3 × 4 + 2 = <b>14</b>.'],
+  ['Kiểm tra bằng hình', 'Ngăn logic 1 chứa chữ b, ngăn vật lý 5 cũng chứa chữ b. Ngăn logic 6 chứa chữ g, ngăn vật lý 14 cũng chứa chữ g. Khớp.'],
+  ['Làm nhanh ở hệ nhị phân', 'Chỉ cần thay số trang bằng số khung, giữ nguyên phần độ dịch. 00 | 01 thành 001 | 01 = 5. 01 | 10 thành 011 | 10 = 14.']] }],
 
 '4-3': [{ t: 'So trước, cộng sau', de: '<p>Đoạn 0: cơ sở 219, dài 600. Đoạn 2: cơ sở 90, dài 100. Đổi hai địa chỉ logic <b>(0, 430)</b> và <b>(2, 500)</b>. (Slide 52)</p>', b: [
   ['(0, 430): so với độ dài', 'Đoạn 0 dài 600. Vì 430 &lt; 600 nên hợp lệ.'],
@@ -98,6 +118,14 @@ const MAU = {
   ['Chủ', 'Đọc 4 + ghi 2 + chạy 1 = <b>7</b>.'],
   ['Nhóm', 'Đọc 4 + chạy 1 = <b>5</b>.'],
   ['Người ngoài', 'Không có gì = <b>0</b>.'],
-  ['Ghép lại', '<code>chmod 750 file</code>. Đi ngược lại cũng vậy: gặp 644 thì tách 6 = 4 + 2 (đọc, ghi), 4 (đọc), 4 (đọc).']] }]
+  ['Ghép lại', '<code>chmod 750 file</code>. Đi ngược lại cũng vậy: gặp 644 thì tách 6 = 4 + 2 (đọc, ghi), 4 (đọc), 4 (đọc).']] }],
+
+'7-4': [{ t: 'Dựng máy chủ web từ đầu', de: '<p>Tình huống ở slide 28: tạo user, phân quyền thư mục, bật Web Server, đặt IP tĩnh, bật tường lửa UFW trên máy chủ Ubuntu. Người quản web tên <b>an</b>, nhóm <b>web</b>, thư mục <code>/var/www/congty</code>.</p>', b: [
+  ['Tạo nhóm và user', '<code>sudo groupadd web</code> tạo nhóm. <code>sudo adduser an</code> tạo user, máy hỏi mật khẩu. <code>sudo usermod -aG web an</code> cho an vào nhóm web. Nhớ có chữ a trong <code>-aG</code>, thiếu nó là an bị đá khỏi các nhóm cũ.'],
+  ['Tạo thư mục và phân quyền', '<code>sudo mkdir -p /var/www/congty</code>, rồi <code>sudo chown an:web /var/www/congty</code> và <code>sudo chmod 2775 /var/www/congty</code>. 775: chủ và nhóm toàn quyền, người ngoài chỉ đọc và vào. Số 2 ở đầu là SGID: file mới tạo trong đó tự thuộc nhóm web.'],
+  ['Bật web server', '<code>sudo apt update</code>, <code>sudo apt install nginx</code>, <code>sudo systemctl enable --now nginx</code>. enable để tự chạy khi khởi động, --now để chạy luôn. Xem bằng <code>systemctl status nginx</code>.'],
+  ['Đặt IP tĩnh', 'Sửa file trong <code>/etc/netplan/</code>, <code>sudo netplan try</code>, ổn thì <code>sudo netplan apply</code>.'],
+  ['Bật tường lửa', '<code>sudo ufw allow 22/tcp</code>, <code>sudo ufw allow 80/tcp</code>, rồi mới <code>sudo ufw enable</code>. Mở cổng 22 trước để khỏi tự nhốt mình.'],
+  ['Kiểm tra và chụp màn hình', '<code>ls -ld /var/www/congty</code> xem quyền, <code>ip addr</code> xem địa chỉ, <code>ss -tulpn</code> xem cổng 22 và 80 đang mở, <code>sudo ufw status</code>, <code>journalctl -u nginx</code> xem nhật ký. Mở trình duyệt gõ địa chỉ IP là thấy trang nginx.']] }]
 };
 if (typeof module !== 'undefined') module.exports = { MAU, VE };

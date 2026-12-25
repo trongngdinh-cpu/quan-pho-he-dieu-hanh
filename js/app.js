@@ -25,14 +25,14 @@ const LECH = [0, 58, 80, 34, -34, -80, -52];
 let mo = null; // chương nào đang mở trên phố
 function veHoc() {
   const d = bo(), n = d || tiep(); if (!mo) mo = new Set([n ? chuong(n) : 1]); const da = DS.filter(b => xong[b.id]).length, moiToanh = !da && !d, nen = DS.some(b => chuong(b) === 1 && xong[b.id]);
-  $('#moi').innerHTML = `${to(da ? 'vui' : '')}<div><p>${!n ? 'Ăn sạch cả phố rồi. Muốn ôn lại thì bấm vào bát bất kỳ.' : d ? `Đang ăn dở, tới màn ${dang.vi[d.id] + 1} trên ${dungBai(d).length}:` : moiToanh ? 'Chưa biết gì về hệ điều hành cũng học được. Mỗi bài là một bát phở. Bát đầu tiên:' : `Đã ăn ${da} trên ${DS.length} bát. Bài tiếp theo:`}</p><b>${n ? n.t : 'Hết phố!'}</b></div><a class="chinh" href="${n ? link(n) : '#so-on'}">${n ? (moiToanh ? 'Bắt đầu' : 'Học tiếp') : 'Ôn thi'}</a>`;
-  $('#cach').innerHTML = `<details${moiToanh ? ' open' : ''}><summary>Cách học trang này</summary><ol><li>Học lần lượt từ trên xuống. Mỗi bài chia thành nhiều màn, <b>mỗi màn một ý</b>. Nghỉ giữa chừng thì lần sau vào lại đúng chỗ đó.</li><li>Đọc lời giải thích, xem hình chạy, rồi bấm thử. Bấm vào một dòng chữ thì hình chạy đúng đoạn của dòng đó.</li><li>Gặp chữ <span class="tu-mau">gạch chấm bên dưới</span> thì bấm vào, nghĩa hiện ra ngay tại chỗ.</li><li>Trả lời sai không sao: có lời giải thích, và câu đó sẽ hỏi lại ở cuối bài.</li><li>Cuối bài có phần <b>Ghi vào vở</b>, nên chép tay. Hết chương thì ăn bát <b>ÔN</b>.</li></ol></details>${moiToanh ? '<p>Đã biết CPU, RAM, ổ đĩa là gì rồi thì <a href="#p-2">bắt đầu từ chương 2</a> cũng được.</p>' : !nen && n && chuong(n) !== 1 ? '<p>Có thêm <a href="#p-1">chương 1</a> giải thích CPU, RAM, file, byte từ con số không. Thấy chương sau khó thì học chương này trước.</p>' : ''}`;
+  $('#moi').innerHTML = `${to(da ? 'vui' : '')}<div><p>${!n ? 'Ăn sạch cả phố rồi. Muốn ôn lại thì bấm vào bát bất kỳ.' : d ? `Đang ăn dở, tới màn ${dang.vi[d.id] + 1} trên ${dungBai(d).length}:` : moiToanh ? 'Chưa biết gì về hệ điều hành cũng học được. Mỗi bài là một bát phở. Bát đầu tiên:' : `Đã ăn ${da} trên ${DS.length} bát. Bài tiếp theo:`}</p><b>${n ? n.t : 'Hết phố!'}</b></div><a class="chinh" href="${n ? link(n) : '#thi'}">${n ? (moiToanh ? 'Bắt đầu' : 'Học tiếp') : 'Ôn thi'}</a>`;
+  $('#cach').innerHTML = `<details${moiToanh ? ' open' : ''}><summary>Cách học trang này</summary><ol><li>Học lần lượt từ trên xuống. Mỗi bài chia thành nhiều màn, <b>mỗi màn một ý</b>. Nghỉ giữa chừng thì lần sau vào lại đúng chỗ đó.</li><li>Đọc lời giải thích, xem hình chạy, rồi bấm thử. Bấm vào một dòng chữ thì hình chạy đúng đoạn của dòng đó.</li><li>Gặp chữ <span class="tu-mau">gạch chấm bên dưới</span> thì bấm vào, nghĩa hiện ra ngay tại chỗ.</li><li>Trả lời sai không sao: có lời giải thích, và câu đó sẽ hỏi lại ở cuối bài.</li><li>Cuối bài có phần <b>Ghi vào vở</b>, nên chép tay. Hết chương thì ăn bát <b>ÔN</b>, rồi sang <a href="#thi">Ôn thi</a> làm bài tập và tập trả lời tự luận.</li></ol></details>${moiToanh ? '<p>Đã biết CPU, RAM, ổ đĩa là gì rồi thì <a href="#p-2">bắt đầu từ chương 2</a> cũng được.</p>' : !nen && n && chuong(n) !== 1 ? '<p>Có thêm <a href="#p-1">chương 1</a> giải thích CPU, RAM, file, byte từ con số không. Thấy chương sau khó thì học chương này trước.</p>' : ''}`;
   $('#duong').innerHTML = CHUONG.map(c => {
     const L = DS.filter(b => chuong(b) === c), k = L.filter(b => xong[b.id]).length, H = 152, pts = L.map((_, i) => [168 + LECH[i % 7], 62 + i * H]), hien = mo.has(c);
     const d = pts.map(([x, y], i) => i ? `C${pts[i - 1][0]} ${pts[i - 1][1] + 78} ${x} ${y - 78} ${x} ${y}` : `M${x} ${y}`).join('');
     const vi = L.findIndex((_, i) => LECH[i % 7] >= 58), v2 = L.findIndex((_, i) => LECH[i % 7] <= -52);
     return `<section class="doan ${CH[c].mau}" id="p${c}"><header><div><span class="bien">${CH[c].ten}<b>${c}</b></span><h2>${CH[c].mon}</h2><p>${k === L.length ? 'Đã ăn hết ' + k + ' bát' : `${k} / ${L.length} bát`}${c === 1 ? ', dành cho người chưa biết gì' : ''}</p></div>${khu(c)}<button data-mo="${c}" aria-expanded="${hien}"><i class="an">${hien ? 'Thu gọn' : 'Mở'} chương ${c}</i></button></header>
-    ${hien ? `<p class="toi-so"><a class="phu" href="#so-${c}">Đọc lý thuyết chương ${c}</a></p><ol style="height:${L.length * H + 6}px"><svg class="loi-di" viewBox="0 0 336 ${L.length * H}" aria-hidden="true"><path d="${d}"/></svg>${vi >= 0 ? `<li class="canh" style="top:${pts[vi][1] - 14}px;left:0" aria-hidden="true">${CANH[c][0]}</li>` : ''}${v2 >= 0 ? `<li class="canh phai" style="top:${pts[v2][1] - 20}px;right:0" aria-hidden="true">${CANH[c][1]}</li>` : ''}
+    ${hien ? `<p class="toi-so"><a class="phu" href="#so-${c}">Lý thuyết</a>${c > 1 ? `<a class="phu" href="#thi-bt-${c}">Bài tập</a><a class="phu" href="#thi-tl-${c}">Tự luận</a>` : ''}</p><ol style="height:${L.length * H + 6}px"><svg class="loi-di" viewBox="0 0 336 ${L.length * H}" aria-hidden="true"><path d="${d}"/></svg>${vi >= 0 ? `<li class="canh" style="top:${pts[vi][1] - 14}px;left:0" aria-hidden="true">${CANH[c][0]}</li>` : ''}${v2 >= 0 ? `<li class="canh phai" style="top:${pts[v2][1] - 20}px;right:0" aria-hidden="true">${CANH[c][1]}</li>` : ''}
     ${L.map((b, i) => `<li style="left:${pts[i][0]}px;top:${pts[i][1]}px"><a class="nut-bai ${xong[b.id] ? 'xong' : b === n ? 'nay' : ''}" href="${link(b)}">${b === n ? `<svg class="khoi" viewBox="0 0 60 34" aria-hidden="true"><g class="hoi" fill="none" stroke="var(--hoi)" stroke-width="5" stroke-linecap="round"><path d="M16 32q-8-9 0-20"/><path d="M30 28q8-9 0-20"/><path d="M44 32q-8-9 0-20"/></g></svg>` : ''}${bat(xong[b.id] ? 'day' : b.on ? 'on' : '')}<span>${b.t}</span>${b.on ? '' : `<small>${xong[b.id] ? 'đã học' : dang.vi[b.id] > 0 ? 'đang dở' : phut(b) + ' phút'}</small>`}<i class="an">${xong[b.id] ? ', đã học' : b === n ? ', bài tiếp theo' : ''}</i></a></li>`).join('')}</ol>` : ''}</section>`;
   }).join('');
   $('#dem').textContent = `${da} / ${DS.length} bát`; $('#dem-b').style.width = da / DS.length * 100 + '%';
@@ -55,7 +55,7 @@ function ganTu(goc, muc = '9-9', cauHoi = false) {
   while (W.nextNode()) N.push(W.currentNode);
   N.forEach(n => {
     const t = n.nodeValue; let i = 0, f = null;
-    for (const m of t.matchAll(RE_TU)) { const k = TRA.get(m[0].toLowerCase()); if (!k || da.has(k) || TU[k].den < ch) continue; da.add(k); f ||= document.createDocumentFragment(); f.append(t.slice(i, m.index), nutTu(k, m[0])); i = m.index + m[0].length; }
+    for (const m of t.matchAll(RE_TU)) { const k = TRA.get(m[0].toLowerCase()); if (!k || da.has(k) || TU[k].den < ch) continue; da.add(k); f ||= document.createDocumentFragment(); f.append(t.slice(i, m.index)); i = m.index + m[0].length; const n = nutTu(k, m[0]), dau = t.slice(i).match(/^[.,;:)!?”]+/); if (dau) { const g = document.createElement('span'); g.className = 'dinh'; g.append(n, dau[0]); f.append(g); i += dau[0].length; } else f.append(n); }
     if (f) { f.append(t.slice(i)); n.replaceWith(f); }
   });
 }
@@ -222,7 +222,7 @@ function hetBai() {
   const roi = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 9) * .13}s;background:${['#4d8b31', '#d92d1c', '#f6c13a', '#12479e'][i % 4]}"></i>`).join('');
   oc.className = 'san het'; oc.innerHTML = `<div class="roi" aria-hidden="true">${roi}</div><div class="to-bat">${bat('day')}</div><h1 tabindex="-1">Hết bát!</h1><p class="dan">${b.t}${R.tot ? `. Đúng ngay lần đầu ${R.dung} trên ${R.tot}.` : ''}</p>${ke ? `<p class="dan">Bát kế tiếp: <b>${ke.t}</b></p>` : ''}`;
   $('h1', oc).focus({ preventScroll: true }); const c = chuong(b); R = null; Lab.seen = null;
-  chan('', ke ? `<a href="#p-${c}">Về phố</a>` : '', ke ? 'Ăn tiếp' : 'Về phố'); $('.chinh', day).onclick = () => { location.hash = ke ? link(ke) : '#hoc'; };
+  chan('', b.on > 1 ? `<a href="#thi-bt-${b.on}">Làm bài tập chương ${b.on}</a>` : ke ? `<a href="#p-${c}">Về phố</a>` : '', ke ? 'Ăn tiếp' : 'Về phố'); $('.chinh', day).onclick = () => { location.hash = ke ? link(ke) : '#hoc'; };
 }
 addEventListener('keydown', e => { if (!document.body.classList.contains('trong-bai') || $('#sach').open || e.target.matches('input,select,textarea') || e.metaKey || e.ctrlKey) return; const s = R?.buoc[R.i]; if (s?.q && !s.xg && +e.key >= 1 && +e.key <= s.o.length) traLoi(+e.key - 1);
   if (s?.ly && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const h = $('.hd', oc)?._h; if (h) { h.buoc(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); } }
@@ -241,19 +241,55 @@ $('#tim').addEventListener('input', e => {
   D.reverse().forEach(d => { const co = MUC.some(m => !m[0].hidden && d.contains(m[0])); d.hidden = !co; d.open = co; }); $('#tim-kq').textContent = n ? `${n} chỗ có “${e.target.value.trim()}”` : 'Không thấy. Thử từ ngắn hơn, có dấu hay không dấu đều được.';
 });
 
+/* ---------- ôn thi: bài tập, tự luận, đêm trước hôm thi ---------- */
+let thi = { bt: {}, tl: {} }; try { thi = { bt: {}, tl: {}, ...JSON.parse(localStorage.getItem('hdh-thi') || 'null') }; } catch { }
+const luuThi = () => { try { localStorage.setItem('hdh-thi', JSON.stringify(thi)); } catch { } };
+$('#thi-nhanh').append(...$('#so-on>div').childNodes); $('#so-on').remove();
+let thiC = +(dang.cuoi || '2')[0]; if (!(thiC > 1)) thiC = 2;
+const boDau = t => khongDau(t).replace(/[^a-z0-9]+/g, ' ').trim(), soTu = (t, nguyen) => { const m = t.replace(/−/g, '-').replace(nguyen ? /(\d)[ .](?=\d{3}(\D|$))/g : /$^/, '$1').match(/-?\d+(?:[.,]\d+)?/); return m ? +m[0].replace(',', '.') : NaN; };
+// Chấm một ô: số (sai số làm tròn 0,02), nhóm chữ cái không kể thứ tự, dãy số theo thứ tự, hoặc chữ.
+function cham(go, da) {
+  if (Array.isArray(da)) return da.some(x => cham(go, x)); if (typeof da === 'number') { const v = soTu(go, Number.isInteger(da)); return Math.abs(v - da) <= (Number.isInteger(da) ? 1e-9 : .021); }
+  if (/^[A-Z]+$/.test(da)) return [...new Set(go.replace(/và/gi, ' ').toUpperCase().replace(/[^A-Z]/g, ''))].sort().join('') === da; if (/^\d/.test(da)) return (go.match(/\d+/g) || []).join(' ') === da; const g = boDau(go), w = boDau(da); return g === w || g.startsWith(w + ' ') || (w === 'co' && g === 'duoc') || (w === 'khong' && g === 'khong duoc');
+}
+const chuThi = x => typeof x === 'function' ? x() : x, demThi = (k, c) => k === 'bt' ? [BT.filter(b => b.c === c && b.o.length && thi.bt[b.id]).length, BT.filter(b => b.c === c && b.o.length).length] : [LUAN.filter(l => l[0] === c && thi.tl[l[2]]).length, LUAN.filter(l => l[0] === c).length];
+function veDemThi(k) { const [a, n] = demThi(k, thiC); $('#thi-dem').textContent = k === 'bt' ? `Đã làm đúng ${a} trên ${n} bài.` : `Đã thuộc ${a} trên ${n} câu.`; $$('#thi-ch a').forEach(x => { const [p, q] = demThi(k, +x.dataset.c); x.classList.toggle('du', p === q); }); }
+function veThi(k, c) {
+  thiC = c || thiC; const nh = k === 'nhanh'; $('#thi-nhanh').hidden = !nh; $('#thi-ds').hidden = $('#thi-ch').hidden = $('#thi-dem').hidden = nh;
+  $$('#thi-loai a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); $('#v-thi').className = 'view ' + (nh ? 'c0' : CH[thiC].mau);
+  $('#thi-dan').textContent = { bt: 'Lấy giấy ra làm, gõ đáp số vào ô rồi bấm Kiểm tra. Bí mới mở lời giải. Có đủ mọi bài tập trong slide.', tl: 'Tự nói ra thành lời trước, rồi mới mở ý trả lời để so. Thiếu ý nào thì đọc lại mục đó.', nhanh: 'Công thức, những cặp hay nhầm và đáp án gọn. Đọc lướt lần cuối.' }[k]; if (nh) return;
+  $('#thi-ch').innerHTML = CHUONG.slice(1).map(x => `<a href="#thi-${k}-${x}" data-c="${x}"${x === thiC ? ' aria-current="true"' : ''}><b>${x}</b>${CH[x].mon}</a>`).join('');
+  $('#thi-ds').innerHTML = k === 'bt' ? BT.filter(b => b.c === thiC).map((b, i) => `<details class="bt" data-bt="${b.id}"${thi.bt[b.id] ? ' data-xong' : ''}><summary><b>${i + 1}. ${b.t}</b><small>${b.n}</small></summary><div></div></details>`).join('') : LUAN.filter(l => l[0] === thiC).map((l, i) => `<details class="bt" data-tl="${LUAN.indexOf(l)}"${thi.tl[l[2]] ? ' data-xong' : ''}><summary><b>${i + 1}. ${l[2]}</b><small>Slide ${l[1]}</small></summary><div></div></details>`).join('');
+  $$('#thi-ds details').forEach(d => d.addEventListener('toggle', () => { const o = d.lastElementChild; if (!d.open || o.innerHTML) return; d.dataset.bt ? moBt(o, BT.find(b => b.id === d.dataset.bt)) : moTl(o, LUAN[d.dataset.tl]); })); veDemThi(k);
+}
+function moBt(o, b) {
+  o.innerHTML = maNgan(`<div class="de-bai">${chuThi(b.de)}</div>${b.o.length ? `<form class="dap" novalidate>${b.o.map(([t, , dv]) => `<label><span>${t}</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false">${dv ? `<i>${dv}</i>` : ''}</label>`).join('')}<button class="chinh">Kiểm tra</button></form><p class="kq" aria-live="polite"></p>` : ''}<details class="tg giai"><summary>Xem lời giải</summary><div></div></details>`);
+  const g = $('.giai', o); g.addEventListener('toggle', () => { const x = g.lastElementChild; if (g.open && !x.innerHTML) x.innerHTML = maNgan(chuThi(b.g)); });
+  $('.dap', o)?.addEventListener('submit', e => {
+    e.preventDefault(); const I = $$('input', o); if (I.every(x => !x.value.trim())) { $('.kq', o).textContent = 'Chưa gõ đáp số nào.'; I[0].focus(); return; }
+    let n = 0; I.forEach((x, i) => { const co = x.value.trim(), ok = co && cham(co, b.o[i][1]); n += !!ok; x.classList.toggle('dung', !!ok); x.classList.toggle('sai', !!co && !ok); x.setAttribute('aria-invalid', co && !ok ? 'true' : 'false'); });
+    const het = n === I.length; $('.kq', o).innerHTML = het ? '<b>Đúng hết.</b> Mở lời giải để so cách trình bày.' : `Đúng ${n} trên ${I.length}. Ô viền đỏ là chưa đúng.`; if (het) { thi.bt[b.id] = 1; luuThi(); o.parentNode.setAttribute('data-xong', ''); veDemThi('bt'); }
+  });
+}
+function moTl(o, l) {
+  o.innerHTML = maNgan(`<ul class="y-tl">${l[3].map(x => `<li>${x}</li>`).join('')}</ul><p class="hai-nut"><button type="button" class="phu" data-doc="${l[4]}">Đọc kỹ và xem hình</button><button type="button" class="phu" data-thuoc aria-pressed="${!!thi.tl[l[2]]}">${thi.tl[l[2]] ? 'Bỏ đánh dấu' : 'Đã thuộc câu này'}</button></p>`);
+  $('[data-thuoc]', o).onclick = e => { const co = !thi.tl[l[2]]; if (co) thi.tl[l[2]] = 1; else delete thi.tl[l[2]]; luuThi(); e.currentTarget.textContent = co ? 'Bỏ đánh dấu' : 'Đã thuộc câu này'; e.currentTarget.setAttribute('aria-pressed', co); o.parentNode.toggleAttribute('data-xong', co); veDemThi('tl'); };
+}
+
 /* ---------- chuyển trang ---------- */
 const TAB = { hoc: 'hoc', phim: 'phim', lab: 'lab', so: 'so' };
 let choSo = 0;
 function di() {
   if (!$('#v-so').hidden) choSo = scrollY;
-  let h = location.hash.slice(1) || 'hoc'; const cu = h.match(/^c([1-7])$/); if (h === 'quan') h = 'hoc'; if (cu) h = 'p-' + cu[1]; if (h === 'on-thi') h = 'so-on';
+  let h = location.hash.slice(1) || 'hoc'; const cu = h.match(/^c([1-7])$/); if (h === 'quan') h = 'hoc'; if (cu) h = 'p-' + cu[1]; if (h === 'on-thi' || h === 'so-on') h = 'thi-nhanh'; const t0 = h.match(/^thi(?:-(bt|tl|nhanh))?(?:-([2-7]))?$/);
   traLab(); Phim.tat(); Dong.tatHet(); dongNghia(); Lab.seen = null; if (R) { R = null; mo = null; veHoc(); } if ($('#sach').open) $('#sach').close(); document.body.className = ''; const hien = v => $$('.view').forEach(x => { x.hidden = x.id !== v; });
   const b = DS.find(x => link(x) === '#' + h), phim = Phim.PHIM.find(p => 'phim-' + p.id === h), lab = LABF.find(l => 'lab-' + l[1] === h);
   let tab = 'hoc', toi = null;
   if (b) { hien('v-bai'); moBai(b); }
+  else if (t0) { hien('v-thi'); tab = 'thi'; veThi(t0[1] || 'bt', +t0[2]); }
   else if (phim) { hien('v-xem'); tab = 'phim'; const i = Phim.PHIM.indexOf(phim), k = Phim.PHIM[(i + 1) % Phim.PHIM.length]; $('#v-xem').className = 'view hep ' + CH[phim.c].mau; $('#v-xem').innerHTML = `<a class="lui" href="#phim">Tất cả phim</a><h1>${phim.t}</h1>${veVai(phim.id)}<div id="rap"></div><div class="hai-nut"><a class="chinh" href="#bai-${BAI.find(b => b.b.some(s => s.phim === phim.id)).id}">Học bài có phim này</a><a class="phu" href="#phim-${k.id}">Phim sau: ${k.t}</a></div>`; Phim.chieu($('#rap'), phim.id); }
   else if (lab) { hien('v-xem'); tab = 'lab'; const i = LABF.indexOf(lab), k = LABF[(i + 1) % LABF.length]; $('#v-xem').className = 'view hep ' + (lab[0] ? CH[lab[0]].mau : 'c0'); $('#v-xem').innerHTML = `<a class="lui" href="#lab">Phòng lab</a><h1>${lab[2]}</h1><p class="dan">${lab[3]}</p><div id="rap"></div><div class="hai-nut"><a class="phu" href="#lab-${k[1]}">Lab sau: ${k[2]}</a>${lab[0] ? `<a class="phu" href="#so-${lab[0]}">Lý thuyết chương ${lab[0]}</a>` : ''}</div>`; muonLab(lab[1], $('#rap'), { ...S[lab[1]], algs: null, che: 0, an: 0, hide: false }); }
-  else { const m = h.match(/^(so|p)-(on|tu|[1-7])$/); tab = m ? (m[1] === 'so' ? 'so' : 'hoc') : TAB[h] || 'hoc'; hien('v-' + tab); if (m) { if (m[1] === 'p' && +m[2] && !mo.has(+m[2])) { mo.add(+m[2]); veHoc(); } toi = $(m[1] === 'so' ? '#so-' + m[2] : '#p' + m[2]); if (m[1] === 'so' && toi) toi.open = true; } }
+  else { const m = h.match(/^(so|p)-(tu|[1-7])$/); tab = m ? (m[1] === 'so' ? 'so' : 'hoc') : TAB[h] || 'hoc'; hien('v-' + tab); if (m) { if (m[1] === 'p' && +m[2] && !mo.has(+m[2])) { mo.add(+m[2]); veHoc(); } toi = $(m[1] === 'so' ? '#so-' + m[2] : '#p' + m[2]); if (m[1] === 'so' && toi) toi.open = true; } }
   $$('#dh a').forEach(a => a.getAttribute('href') === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if ('scrollRestoration' in history) history.scrollRestoration = b ? 'manual' : 'auto';
   if (toi) toi.scrollIntoView({ block: 'start' }); else scrollTo(0, h === 'so' ? choSo : 0);   // quay lại sổ lý thuyết thì về đúng chỗ đang đọc
